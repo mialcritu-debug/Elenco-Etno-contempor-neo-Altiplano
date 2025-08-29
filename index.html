@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elenco Etnocontemporáneo Altiplano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@200;300;400;500;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 30%, #16213e 60%, #0f0f23 100%);
+            color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, #c0c0c0, #d4af37, #3c2415, #f8f9fa, #8b7355, #ddbea9, #c0c0c0);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gentle-color-flow 8s ease-in-out infinite;
+        }
+        .text-altiplano {
+            background: linear-gradient(45deg, #c0c0c0, #d4af37, #3c2415, #f8f9fa, #8b7355, #ddbea9, #c0c0c0);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            animation: elegant-curtain-flow 12s ease-in-out infinite;
+        }
+        .text-elenco {
+            background: linear-gradient(45deg, #e8e8e8, #ffffff, #c0c0c0, #f5f5f5, #d3d3d3, #ffffff, #e8e8e8);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            animation: elegant-silver-shine 8s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+
+        @keyframes gentle-color-flow {
+            0%, 100% { background-position: 0% 50%; opacity: 0.9; }
+            25% { background-position: 100% 25%; opacity: 1; }
+            50% { background-position: 200% 75%; opacity: 0.95; }
+            75% { background-position: 150% 25%; opacity: 1; }
+        }
+        @keyframes elegant-curtain-flow {
+            0%, 100% { background-position: 0% 50%; opacity: 0.9; }
+            16.66% { background-position: 50% 25%; opacity: 1; }
+            33.33% { background-position: 100% 75%; opacity: 0.95; }
+            50% { background-position: 200% 50%; opacity: 1; }
+            66.66% { background-position: 300% 25%; opacity: 0.95; }
+            83.33% { background-position: 350% 75%; opacity: 1; }
+        }
+        @keyframes elegant-silver-shine {
+            0%, 100% { background-position: 0% 50%; opacity: 0.9; filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3)); }
+            25% { background-position: 100% 25%; opacity: 1; filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5)); }
+            50% { background-position: 200% 75%; opacity: 0.95; filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.4)); }
+            75% { background-position: 300% 25%; opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.6)); }
+        }
+
+        .star-particle { position: absolute; width: 2px; height: 2px; pointer-events: none; opacity: 0; }
+        .star-particle::before {
+            content: ''; position: absolute; top: -1px; left: -1px; width: 4px; height: 4px;
+            background: radial-gradient(circle, currentColor 0%, transparent 70%); border-radius: 50%;
+        }
+        .star-particle::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 2px;
+            background: linear-gradient(45deg, transparent 40%, currentColor 50%, transparent 60%),
+                        linear-gradient(-45deg, transparent 40%, currentColor 50%, transparent 60%);
+        }
+
+        /* Partículas Slogan (amarillo, azul, rojo) */
+        .star-yellow-eslogan-1 { color:#FFD700; top:15%; left:8%; animation: star-twinkle-eslogan 3.5s ease-in-out infinite 0.5s; filter: drop-shadow(0 0 8px #FFD700); }
+        .star-yellow-eslogan-2 { color:#FFC107; top:25%; right:12%; animation: star-twinkle-eslogan 4.2s ease-in-out infinite 1.2s; filter: drop-shadow(0 0 8px #FFC107); }
+        .star-yellow-eslogan-3 { color:#FFEB3B; bottom:35%; left:15%; animation: star-twinkle-eslogan 3.8s ease-in-out infinite 0.8s; filter: drop-shadow(0 0 8px #FFEB3B); }
+        .star-yellow-eslogan-4 { color:#FFD54F; top:45%; right:8%; animation: star-twinkle-eslogan 4.5s ease-in-out infinite 2s; filter: drop-shadow(0 0 8px #FFD54F); }
+        .star-yellow-eslogan-5 { color:#FFCA28; bottom:20%; right:20%; animation: star-twinkle-eslogan 3.2s ease-in-out infinite 1.5s; filter: drop-shadow(0 0 8px #FFCA28); }
+        .star-yellow-eslogan-6 { color:#FFB300; top:65%; left:5%; animation: star-twinkle-eslogan 4.8s ease-in-out infinite 0.3s; filter: drop-shadow(0 0 8px #FFB300); }
+        .star-blue-eslogan-1 { color:#2196F3; top:20%; left:25%; animation: star-twinkle-eslogan 4.2s ease-in-out infinite 1.2s; filter: drop-shadow(0 0 8px #2196F3); }
+        .star-blue-eslogan-2 { color:#1976D2; top:55%; right:25%; animation: star-twinkle-eslogan 3.8s ease-in-out infinite 0.7s; filter: drop-shadow(0 0 8px #1976D2); }
+        .star-blue-eslogan-3 { color:#1565C0; bottom:40%; left:30%; animation: star-twinkle-eslogan 4.5s ease-in-out infinite 1.8s; filter: drop-shadow(0 0 8px #1565C0); }
+        .star-blue-eslogan-4 { color:#0D47A1; top:35%; left:18%; animation: star-twinkle-eslogan 3.5s ease-in-out infinite 2.2s; filter: drop-shadow(0 0 8px #0D47A1); }
+        .star-blue-eslogan-5 { color:#42A5F5; bottom:25%; right:15%; animation: star-twinkle-eslogan 4.8s ease-in-out infinite 0.9s; filter: drop-shadow(0 0 8px #42A5F5); }
+        .star-red-eslogan-1 { color:#F44336; top:30%; right:18%; animation: star-twinkle-eslogan 4.5s ease-in-out infinite 1.5s; filter: drop-shadow(0 0 8px #F44336); }
+        .star-red-eslogan-2 { color:#D32F2F; bottom:30%; left:22%; animation: star-twinkle-eslogan 3.2s ease-in-out infinite 0.8s; filter: drop-shadow(0 0 8px #D32F2F); }
+        .star-red-eslogan-3 { color:#C62828; top:50%; left:12%; animation: star-twinkle-eslogan 4.2s ease-in-out infinite 2s; filter: drop-shadow(0 0 8px #C62828); }
+        .star-red-eslogan-4 { color:#B71C1C; bottom:15%; right:28%; animation: star-twinkle-eslogan 3.8s ease-in-out infinite 1.3s; filter: drop-shadow(0 0 8px #B71C1C); }
+        .star-red-eslogan-5 { color:#E53935; top:70%; right:10%; animation: star-twinkle-eslogan 4.8s ease-in-out infinite 0.5s; filter: drop-shadow(0 0 8px #E53935); }
+
+        @keyframes star-twinkle-eslogan {
+            0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+            15% { opacity: 0.4; transform: scale(0.9) rotate(60deg); }
+            50% { opacity: 1; transform: scale(1.3) rotate(180deg); }
+            85% { opacity: 0.5; transform: scale(1) rotate(300deg); }
+        }
+
+        /* Bandera (hero) */
+        .star-yellow-1 { color:#FFD700; top:12%; left:5%; animation: star-twinkle 4s ease-in-out infinite; filter: drop-shadow(0 0 8px #FFD700); }
+        .star-yellow-2 { color:#FFEB3B; top:18%; right:8%; animation: star-twinkle 5s ease-in-out infinite 1s; filter: drop-shadow(0 0 8px #FFEB3B); }
+        .star-yellow-3 { color:#FFC107; top:25%; left:15%; animation: star-twinkle 6.5s ease-in-out infinite 2.5s; filter: drop-shadow(0 0 8px #FFC107); }
+        .star-yellow-4 { color:#FFD54F; top:32%; right:25%; animation: star-twinkle 4.8s ease-in-out infinite 1.2s; filter: drop-shadow(0 0 8px #FFD54F); }
+        .star-yellow-5 { color:#FFCA28; top:38%; left:8%; animation: star-twinkle 5.5s ease-in-out infinite 3s; filter: drop-shadow(0 0 8px #FFCA28); }
+        .star-yellow-6 { color:#FFB300; top:45%; right:12%; animation: star-twinkle 6.2s ease-in-out infinite 0.8s; filter: drop-shadow(0 0 8px #FFB300); }
+        .star-blue-1 { color:#1976D2; top:52%; left:18%; animation: star-twinkle 6s ease-in-out infinite 2s; filter: drop-shadow(0 0 8px #1976D2); }
+        .star-blue-2 { color:#2196F3; top:58%; right:20%; animation: star-twinkle 4.5s ease-in-out infinite 0.5s; filter: drop-shadow(0 0 8px #2196F3); }
+        .star-blue-3 { color:#1565C0; top:65%; left:12%; animation: star-twinkle 5.2s ease-in-out infinite 1.8s; filter: drop-shadow(0 0 8px #1565C0); }
+        .star-blue-4 { color:#0D47A1; top:72%; right:15%; animation: star-twinkle 7s ease-in-out infinite 2.5s; filter: drop-shadow(0 0 8px #0D47A1); }
+        .star-red-1 { color:#D32F2F; bottom:20%; left:10%; animation: star-twinkle 5.5s ease-in-out infinite 1.5s; filter: drop-shadow(0 0 8px #D32F2F); }
+        .star-red-2 { color:#F44336; bottom:15%; right:8%; animation: star-twinkle 7s ease-in-out infinite 3s; filter: drop-shadow(0 0 8px #F44336); }
+        .star-red-3 { color:#C62828; bottom:25%; left:22%; animation: star-twinkle 4.2s ease-in-out infinite 0.7s; filter: drop-shadow(0 0 8px #C62828); }
+        .star-red-4 { color:#B71C1C; bottom:12%; right:18%; animation: star-twinkle 6.8s ease-in-out infinite 2.2s; filter: drop-shadow(0 0 8px #B71C1C); }
+
+        @keyframes star-twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+            10% { opacity: 0.3; transform: scale(0.8) rotate(45deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+            90% { opacity: 0.4; transform: scale(0.9) rotate(315deg); }
+        }
+
+        .hover-effect { transition: all 0.3s ease; }
+        .hover-effect:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+
+        .nav-link { color:#f8f9fa; text-decoration:none; font-weight:500; transition:color 0.3s ease; }
+        .nav-link:hover { color:#c0c0c0; }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #c0c0c0, #d4af37, #3c2415, #f8f9fa, #ddbea9);
+            background-size: 300% 300%;
+            color: #0f0f23; border: none; padding: 15px 30px; border-radius: 50px;
+            font-weight: 600; cursor: pointer; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden; animation: gentle-button-glow 8s ease-in-out infinite;
+            box-shadow: 0 4px 15px rgba(192, 192, 192, 0.2);
+        }
+        .btn-primary::before {
+            content: ''; position: absolute; top:0; left:-100%; width:100%; height:100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease-in-out;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #3c2415, #c0c0c0, #d4af37, #f8f9fa, #ddbea9);
+            background-size: 400% 400%; transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(192,192,192,0.3); animation: elegant-button-hover 3s ease-in-out infinite;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        @keyframes gentle-button-glow { 0%,100%{background-position:0% 50%;box-shadow:0 4px 15px rgba(192,192,192,0.2);}50%{background-position:100% 50%;box-shadow:0 6px 20px rgba(192,192,192,0.25);} }
+        @keyframes elegant-button-hover { 0%,100%{background-position:0% 50%;}50%{background-position:200% 50%;} }
+
+        .fade-in-up { opacity:0; transform: translateY(40px) scale(0.95); animation: fadeInUp 1.2s cubic-bezier(0.4,0,0.2,1) forwards; }
+        .fade-in-up-delay-1 { animation-delay: 0.3s; }
+        .fade-in-up-delay-2 { animation-delay: 0.6s; }
+        .fade-in-up-delay-3 { animation-delay: 0.9s; }
+        @keyframes fadeInUp {
+            0% { opacity:0; transform: translateY(40px) scale(0.95); }
+            60% { opacity:0.8; transform: translateY(-5px) scale(1.02); }
+            100% { opacity:1; transform: translateY(0) scale(1); }
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(192,192,192,0.1), rgba(212,175,55,0.05), rgba(60,36,21,0.08), rgba(221,190,169,0.06));
+            background-size: 300% 300%; backdrop-filter: blur(15px);
+            border: 1px solid rgba(192,192,192,0.2); border-radius: 20px;
+            transition: all 0.6s cubic-bezier(0.4,0,0.2,1); position: relative; overflow: hidden;
+            animation: gentle-card-glow 10s ease-in-out infinite;
+        }
+        .card::before {
+            content: ''; position: absolute; top:0; left:-100%; width:100%; height:100%;
+            background: linear-gradient(90deg, transparent, rgba(192,192,192,0.1), rgba(212,175,55,0.08), transparent);
+            transition: left 0.8s ease-in-out; z-index:1; pointer-events:none;
+        }
+        .card:hover {
+            transform: translateY(-8px) scale(1.01); border-color: rgba(192,192,192,0.4);
+            background: linear-gradient(145deg, rgba(192,192,192,0.15), rgba(212,175,55,0.08), rgba(60,36,21,0.12), rgba(221,190,169,0.09));
+            background-size: 400% 400%; box-shadow: 0 15px 35px rgba(192,192,192,0.15); animation: elegant-card-hover 4s ease-in-out infinite;
+        }
+        .card:hover::before { left:100%; }
+        @keyframes gentle-card-glow { 0%,100%{background-position:0% 50%;border-color:rgba(192,192,192,0.2);}50%{background-position:100% 50%;border-color:rgba(192,192,192,0.25);} }
+        @keyframes elegant-card-hover { 0%,100%{background-position:0% 50%;}33%{background-position:100% 25%;}66%{background-position:200% 75%;} }
+
+        .gallery-item { position: relative; overflow: hidden; border-radius: 12px; }
+        .gallery-item img { transition: all 0.6s cubic-bezier(0.4,0,0.2,1); filter: sepia(10%) saturate(0.9) brightness(0.95); animation: gentle-photo-glow 6s ease-in-out infinite; }
+        .gallery-item:hover img { filter: sepia(0%) saturate(1.2) brightness(1.1) contrast(1.05); transform: scale(1.08) rotate(0.5deg); animation: elegant-photo-hover 2s ease-in-out infinite alternate; }
+        .gallery-item::before { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+            background:linear-gradient(90deg,transparent,rgba(192,192,192,0.15),transparent);
+            transition:left 0.8s ease-in-out; z-index:1; pointer-events:none; }
+        .gallery-item:hover::before { left: 100%; }
+        .gallery-item::after { content:''; position:absolute; inset:0;
+            background: linear-gradient(45deg, rgba(192,192,192,0.05) 0%, rgba(212,175,55,0.03) 25%, rgba(60,36,21,0.04) 50%, rgba(221,190,169,0.03) 75%, rgba(192,192,192,0.05) 100%);
+            opacity:0; transition: opacity 0.6s ease-in-out; pointer-events:none; z-index:1; }
+        .gallery-item:hover::after { opacity: 1; }
+
+        .text-animate { color: #f8f9fa; }
+        .hover-effect { transition: all 0.3s ease; }
+        .hover-effect:hover { transform: translateY(-3px); }
+
+        @media (max-width: 768px) { .text-altiplano { font-size: 3rem; } }
+        @media (max-width: 640px) { .text-altiplano { font-size: 2.5rem; } }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 bg-gradient-to-r from-black/40 via-slate-800/20 to-black/40 backdrop-blur-md border-b border-slate-400/20">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-slate-100/20 to-slate-800/10 backdrop-blur-sm rounded-lg p-1 border border-slate-400/30 shadow-lg">
+                        <img src="https://i.imgur.com/aq8F9uR.png" alt="Logo Elenco Altiplano" class="w-full h-full object-contain rounded-md transition-all duration-500 hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="w-full h-full bg-gradient-to-br from-slate-500 to-slate-700 rounded-md flex items-center justify-center" style="display: none;">
+                            <span class="text-white font-bold text-lg">A</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold gradient-text" style="font-family: 'Playfair Display', serif;">Elenco Etnocontemporáneo</h1>
+                        <p class="text-sm text-slate-200 font-light tracking-widest" style="font-family: 'Cormorant Garamond', serif;">ALTIPLANO</p>
+                    </div>
+                </div>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="#inicio" class="nav-link">Inicio</a>
+                    <a href="#nosotros" class="nav-link">Nosotros</a>
+                    <a href="#video" class="nav-link">Videos</a>
+                    <a href="#galeria" class="nav-link">Galería</a>
+                    <a href="#contactos" class="nav-link">Contactos</a>
+                    <a href="#registro" class="nav-link">Registro</a>
+                </nav>
+
+                <!-- Menú Móvil -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-slate-500/20 transition-all duration-300">
+                    <svg class="w-6 h-6 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="lg:hidden fixed top-0 left-0 w-full h-full bg-gradient-to-br from-slate-900/95 via-black/90 to-slate-800/95 backdrop-blur-md transform -translate-x-full transition-transform duration-500 ease-in-out">
+            <div class="flex flex-col h-full">
+                <div class="flex justify-between items-center p-6 border-b border-amber-500/30">
+                    <h2 class="text-xl gradient-text" style="font-family: 'Playfair Display', serif;">Menú</h2>
+                    <button id="close-menu-btn" class="p-2 rounded-lg hover:bg-amber-500/20 transition-all duration-300">
+                        <svg class="w-6 h-6 text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <nav class="flex-1 px-6 py-8 space-y-6">
+                    <a href="#inicio" class="block py-3 px-4 text-amber-100 hover:text-amber-300 hover:bg-amber-500/10 rounded-lg transition-all duration-300 mobile-menu-item">Inicio</a>
+                    <a href="#nosotros" class="block py-3 px-4 text-amber-100 hover:text-amber-300 hover:bg-amber-500/10 rounded-lg transition-all duration-300 mobile-menu-item">Nosotros</a>
+                    <a href="#video" class="block py-3 px-4 text-amber-100 hover:text-amber-300 hover:bg-amber-500/10 rounded-lg transition-all duration-300 mobile-menu-item">Videos</a>
+                    <a href="#galeria" class="block py-3 px-4 text-amber-100 hover:text-amber-300 hover:bg-amber-500/10 rounded-lg transition-all duration-300 mobile-menu-item">Galería</a>
+                    <a href="#contactos" class="block py-3 px-4 text-amber-100 hover:text-amber-300 hover:bg-amber-500/10 rounded-lg transition-all duration-300 mobile-menu-item">Contactos</a>
+                    <a href="#registro" class="block py-3 px-4 text-amber-100 hover:text-amber-300 hover:bg-amber-500/10 rounded-lg transition-all duration-300 mobile-menu-item">Registro</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden"
+                 style="background-image: url('https://i.imgur.com/EVsMOuA_d.webp?maxwidth=760&fidelity=grand'); background-size: cover; background-position: center; background-attachment: fixed;">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70"></div>
+            
+            <!-- Partículas Estrella - Colores de la Bandera Ecuatoriana -->
+            <div class="absolute inset-0 pointer-events-none">
+                <div class="star-particle star-yellow-1"></div>
+                <div class="star-particle star-yellow-2"></div>
+                <div class="star-particle star-yellow-3"></div>
+                <div class="star-particle star-yellow-4"></div>
+                <div class="star-particle star-yellow-5"></div>
+                <div class="star-particle star-yellow-6"></div>
+                <div class="star-particle star-blue-1"></div>
+                <div class="star-particle star-blue-2"></div>
+                <div class="star-particle star-blue-3"></div>
+                <div class="star-particle star-blue-4"></div>
+                <div class="star-particle star-red-1"></div>
+                <div class="star-particle star-red-2"></div>
+                <div class="star-particle star-red-3"></div>
+                <div class="star-particle star-red-4"></div>
+            </div>
+
+            <div class="relative z-10 text-center px-6 max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-light mb-8 text-elenco fade-in-up" style="font-family: 'Playfair Display', serif; letter-spacing: 0.05em;">Elenco Etnocontemporáneo</h2>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-12 text-altiplano fade-in-up-delay-1" style="font-family: 'Playfair Display', serif;">ALTIPLANO</h1>
+                <div class="relative fade-in-up-delay-2">
+                    <div class="absolute inset-0 pointer-events-none">
+                        <div class="star-particle star-yellow-eslogan-1"></div>
+                        <div class="star-particle star-yellow-eslogan-2"></div>
+                        <div class="star-particle star-yellow-eslogan-3"></div>
+                        <div class="star-particle star-yellow-eslogan-4"></div>
+                        <div class="star-particle star-yellow-eslogan-5"></div>
+                        <div class="star-particle star-yellow-eslogan-6"></div>
+                        <div class="star-particle star-blue-eslogan-1"></div>
+                        <div class="star-particle star-blue-eslogan-2"></div>
+                        <div class="star-particle star-blue-eslogan-3"></div>
+                        <div class="star-particle star-blue-eslogan-4"></div>
+                        <div class="star-particle star-blue-eslogan-5"></div>
+                        <div class="star-particle star-red-eslogan-1"></div>
+                        <div class="star-particle star-red-eslogan-2"></div>
+                        <div class="star-particle star-red-eslogan-3"></div>
+                        <div class="star-particle star-red-eslogan-4"></div>
+                        <div class="star-particle star-red-eslogan-5"></div>
+                    </div>
+                    <p class="text-xl md:text-2xl font-light mb-12 gradient-text max-w-3xl mx-auto leading-relaxed relative z-10" style="font-family: 'Cormorant Garamond', serif; letter-spacing: 0.02em;">
+                        Técnica y Cultura en Perfecta Armonía
+                    </p>
+                </div>
+                <div class="fade-in-up-delay-3">
+                    <a href="#nosotros" class="btn-primary text-lg inline-block">Descubre Nuestro Arte</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Nosotros -->
+        <section id="nosotros" class="py-20 bg-gradient-to-b from-transparent via-amber-900/10 to-black/20">
+            <div class="max-w-6xl mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-12 gradient-text text-animate" style="font-family: 'Playfair Display', serif;">Nosotros</h2>
+                <div class="text-lg text-amber-100 max-w-5xl mx-auto leading-relaxed text-left space-y-6" style="font-family: 'Cormorant Garamond', serif; line-height: 1.8;">
+                    <p>El Elenco Etno-contemporáneo Altiplano, rescata, investiga, promociona y difunde, los caracteres artístico-culturales de todas las regiones de América Latina, su nombre es propio de la época Incaica, el mismo que justifica la representación artística del total de las vivencias étnicas de los distintos pueblos de América, manejando un estilo propio y académico en cuanto a expresión corporal se refiere, esto adjuntado al dominio de una técnica clásica y contemporánea.</p>
+                    <p>Su creación fue en el 2016 por incentivo de MILTON ALFONSO CRIOLLO TURUSINA; Profesional de la Carrera de Licenciatura en Ciencias de la Educación Mención Arte, Magíster en Docencia Universitaria y Doctor en Educación, que; motivado por su trayectoria de dirección y producción escénica, Nacional e Internacional, invita a varios bailarines de distintas técnicas dancísticas para que conformen el denominado Elenco Etno-contemporáneo Altiplano, con el fin de unificar varios estilos, técnicas y vivencias escénicas.</p>
+                    <p>El lanzamiento de la propuesta escénica del Elenco, es una novedosa técnica que incluye todo tipo de estilizaciones, las mismas que han sido admiradas y aplaudidas en varios eventos académicos como cafés de las Ciencias y festivales nacionales e interuniversitarios, llegando así a ser considerado uno de los mejores Elencos de orden académico en el País.</p>
+                    <p>Tras un año de representación a la Universidad de Guayaquil, el Elenco Altiplano amplía su cobertura y vincula el eje transversal de la Inclusión con su producción. Creando así el Elenco Senior Altiplano, cuyos integrantes constan de personas Adultos Mayores Jubilados de distintas partes laborales, inclusive ex Docentes de la Universidad de Guayaquil, con características en cuanto a actitud y aptitud escénica se refiere.</p>
+                    <p>Sin duda alguna, la propuesta artística de inclusión y magnificencia escénica del Elenco Altiplano, abarca todo ámbito vinculante entre lo académico y lo social, siendo la única de las organizaciones artísticas universitarias del Ecuador que posee el carácter intergeneracional rescatando el valor socio-cultural.</p>
+                    <p>Con el fin de concienciar a la sociedad, en que no hay distinción de orden étnico, social, regional, físico, generacional ni cognitivo, para ser productivo, nuestra organización está evaluando la posibilidad de implementar la cobertura hacia grupos sociales con discapacidades específicas no degenerativas.</p>
+                    <p>Actualmente, se apertura el Elenco Etnocontemporáneo Altiplano en Ambato, profundizando sus esquemas de diversificación Folklórico-Académico-Científico.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Video (UN SOLO VIDEO - AUTOPLAY, LOOP, MUTE, IPHONE FRIENDLY) -->
+        <section id="video" class="py-20 bg-gradient-to-b from-transparent via-amber-900/10 to-black/20">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold mb-16 gradient-text text-center text-animate" style="font-family: 'Playfair Display', serif;">Nuestras Presentaciones</h2>
+                <div class="card p-8 hover-effect mb-12">
+                    <div class="relative w-full max-w-4xl mx-auto">
+                        <!-- Marco tipo iPhone vertical y responsive -->
+                        <div class="mx-auto rounded-[40px] border-[10px] border-black shadow-2xl overflow-hidden bg-black aspect-[9/16] w-full max-w-[420px] md:max-w-[480px]">
+                            <iframe class="w-full h-full"
+                                src="https://www.youtube.com/embed/qm3w36_KRY8?rel=0&modestbranding=1&showinfo=0&autoplay=1&mute=1&playsinline=1&loop=1&playlist=qm3w36_KRY8&controls=0"
+                                title="Elenco Etnocontemporáneo Altiplano - Presentación"
+                                frameborder="0"
+                                allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <p class="text-center text-amber-200 mt-4" style="font-family: 'Cormorant Garamond', serif;">Reproducción automática en silencio (toca para activar el sonido).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Galería -->
+        <section id="galeria" class="py-20 bg-gradient-to-b from-black/10 via-amber-900/5 to-transparent">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold mb-16 gradient-text text-center text-animate" style="font-family: 'Playfair Display', serif;">Galería</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/thrxwUK.jpeg" alt="Elenco Altiplano 1" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/6s0e2kE.jpeg" alt="Elenco Altiplano 2" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/VMd99il.jpeg" alt="Elenco Altiplano 3" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/2TaHcU6.jpeg" alt="Elenco Altiplano 4" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/utdXmCB.jpeg" alt="Elenco Altiplano 5" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/sF7dznk.jpeg" alt="Elenco Altiplano 6" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/2TlC0tz.jpeg" alt="Elenco Altiplano 7" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/mnoj3fC.jpeg" alt="Elenco Altiplano 8" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/Yp7BrNq.jpeg" alt="Elenco Altiplano 9" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/DYTOA82.jpeg" alt="Elenco Altiplano 10" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/gy73ST8.jpeg" alt="Elenco Altiplano 11" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/KyX9qH7.jpeg" alt="Elenco Altiplano 12" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/wOUY1Fy.jpeg" alt="Elenco Altiplano 13" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/TWxDn21.jpeg" alt="Elenco Altiplano 14" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/jsptClr.jpeg" alt="Elenco Altiplano 15" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/W4cVQ7T.jpeg" alt="Elenco Altiplano 16" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/nY8TyPn.jpeg" alt="Elenco Altiplano 17" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/z5Da5ST.jpeg" alt="Elenco Altiplano 18" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/esRyu7t.jpeg" alt="Elenco Altiplano 19" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                    <div class="gallery-item group cursor-pointer"><img src="https://i.imgur.com/T1vT551.jpeg" alt="Elenco Altiplano 20" class="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl" onerror="this.style.display='none';"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Contactos -->
+        <section id="contactos" class="py-20 bg-gradient-to-b from-transparent via-amber-900/10 to-black/20">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold mb-16 gradient-text text-center text-animate" style="font-family: 'Playfair Display', serif;">Contactos</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                    <div class="card p-8 hover-effect">
+                        <h3 class="text-2xl font-semibold gradient-text mb-6 text-animate" style="font-family: 'Playfair Display', serif;">Información General</h3>
+                        <div class="space-y-4 text-amber-100" style="font-family: 'Cormorant Garamond', serif;">
+                            <p class="flex items-center text-animate"><span class="mr-3 text-amber-400">📧</span> elencoaltiplano@gmail.com</p>
+                            <p class="flex items-center text-animate"><span class="mr-3 text-amber-400">📱</span> 0999023568</p>
+                            <p class="flex items-center text-animate"><span class="mr-3 text-amber-400">📍</span> Miguel de Santiago 007 y Caspicara, Ambato-Ecuador</p>
+                        </div>
+                    </div>
+                    <div class="card p-8 hover-effect">
+                        <h3 class="text-2xl font-semibold gradient-text mb-6 text-animate" style="font-family: 'Playfair Display', serif;">Redes Sociales</h3>
+                        <div class="space-y-4 text-amber-100" style="font-family: 'Cormorant Garamond', serif;">
+                            <p class="flex items-center text-animate"><span class="mr-3 text-amber-400">📘</span> <a href="https://www.facebook.com/share/19xmCYgYox/?mibextid=wwXIfr" target="_blank" class="hover:text-amber-300 transition-all duration-300">Facebook: Elenco Altiplano</a></p>
+                            <p class="flex items-center text-animate"><span class="mr-3 text-amber-400">🎵</span> TikTok: @elenco.altiplano</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Registro -->
+        <section id="registro" class="py-20 bg-gradient-to-b from-black/10 via-amber-900/5 to-transparent">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold mb-16 gradient-text text-center text-animate" style="font-family: 'Playfair Display', serif;">Registro de Derechos</h2>
+                <div class="card p-12 hover-effect max-w-5xl mx-auto">
+                    <p class="text-xl text-amber-100 leading-relaxed mb-12 text-center text-animate" style="font-family: 'Cormorant Garamond', serif;">
+                        Todas nuestras creaciones artísticas, coreografías, composiciones musicales y obras visuales están protegidas por derechos de autor y propiedad intelectual.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="text-2xl font-semibold gradient-text mb-6 text-animate" style="font-family: 'Playfair Display', serif;">Derechos Protegidos</h3>
+                            <ul class="text-amber-100 space-y-3" style="font-family: 'Cormorant Garamond', serif;">
+                                <li class="flex items-center text-animate"><span class="mr-3 text-amber-400">•</span> Coreografías originales</li>
+                                <li class="flex items-center text-animate"><span class="mr-3 text-amber-400">•</span> Composiciones musicales</li>
+                                <li class="flex items-center text-animate"><span class="mr-3 text-amber-400">•</span> Arreglos instrumentales</li>
+                                <li class="flex items-center text-animate"><span class="mr-3 text-amber-400">•</span> Diseños de vestuario</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold gradient-text mb-6 text-animate" style="font-family: 'Playfair Display', serif;">Registro Legal</h3>
+                            <ul class="text-amber-100 space-y-3" style="font-family: 'Cormorant Garamond', serif;">
+                                <li class="flex items-center text-animate"><span class="mr-3 text-amber-400">•</span> IEPI Ecuador</li>
+                                <li class="flex items-center text-animate"><span class="mr-3 text-amber-400">•</span> Derechos de Autor</li>
+                                <li class="flex items-center text-animate"><span class="mr-3 text-amber-400">•</span> Marca Registrada</li>
+                                <li class="flex items-center text-animate"><span class="mr-3 text-amber-400">•</span> Propiedad Intelectual</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-amber-500/30 bg-gradient-to-b from-transparent via-amber-900/10 to-black/40">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-amber-200 text-animate" style="font-family: 'Cormorant Garamond', serif;">© 2025 Elenco Etnocontemporáneo Altiplano. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenuItems = document.querySelectorAll('.mobile-menu-item');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('-translate-x-full'));
+        closeMenuBtn.addEventListener('click', () => mobileMenu.classList.add('-translate-x-full'));
+        mobileMenuItems.forEach(item => item.addEventListener('click', () => mobileMenu.classList.add('-translate-x-full')));
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+            });
+        });
+
+        // Parallax sutil
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('#inicio');
+            if (hero) hero.style.transform = `translateY(${scrolled * 0.2}px)`;
+        });
+
+        // Aparición en scroll
+        const observer = new IntersectionObserver((entries)=>{
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {threshold:0.1, rootMargin:'0px 0px -50px 0px'});
+        document.querySelectorAll('.card, section h2').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s cubic-bezier(0.4,0,0.2,1)';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
